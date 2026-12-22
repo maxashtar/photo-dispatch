@@ -4,11 +4,26 @@
       <stop offset="0" stop-color="#F97316"/>
       <stop offset="1" stop-color="#FB7185"/>
     </linearGradient>
+    <marker id="arrow" viewBox="0 0 18 18" refX="15" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L18 9 L0 18 Z" fill="#FFFFFF"/>
+    </marker>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="171" y="190" width="170" height="220" rx="20" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 256 420)"/>
-  <rect x="171" y="190" width="170" height="220" rx="20" fill="#FFFFFF" opacity="0.5" transform="rotate(34 256 420)"/>
-  <rect x="171" y="190" width="170" height="220" rx="20" fill="#FFFFFF"/>
-  <circle cx="226" cy="252" r="14" fill="#F97316"/>
-  <path d="M191 352 L236 288 L262 324 L284 296 L321 352 Z" fill="#F97316"/>
+  <rect x="196" y="80" width="120" height="150" rx="14" fill="#FFFFFF" opacity="0.45" transform="rotate(-24 256 240)"/>
+  <rect x="196" y="80" width="120" height="150" rx="14" fill="#FFFFFF" opacity="0.5" transform="rotate(34 256 240)"/>
+  <rect x="196" y="80" width="120" height="150" rx="14" fill="#FFFFFF"/>
+  <circle cx="226" cy="120" r="10" fill="#F97316"/>
+  <path d="M206 200 L238 154 L258 180 L274 160 L306 200 Z" fill="#F97316"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+    <path d="M190 278 L112 338" marker-end="url(#arrow)"/>
+    <path d="M256 278 V338" marker-end="url(#arrow)"/>
+    <path d="M322 278 L392 338" marker-end="url(#arrow)"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M54 374 a8 8 0 0 1 8 -8 h28 l10 12 h40 a8 8 0 0 1 8 8 v42 a8 8 0 0 1 -8 8 H62 a8 8 0 0 1 -8 -8 Z"/>
+    <path d="M200 374 a8 8 0 0 1 8 -8 h28 l10 12 h40 a8 8 0 0 1 8 8 v42 a8 8 0 0 1 -8 8 H208 a8 8 0 0 1 -8 -8 Z"/>
+    <path d="M366 366 h72 M386 366 v-10 a4 4 0 0 1 4 -4 h24 a4 4 0 0 1 4 4 v10"/>
+    <path d="M374 366 l6 62 a8 8 0 0 0 8 8 h28 a8 8 0 0 0 8 -8 l6 -62"/>
+    <path d="M392 388 v26 M412 388 v26" stroke-width="6"/>
+  </g>
 </svg>
