@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhotoDispatch — Trie tes photos en un instant</title>
+  <meta name="description" content="PhotoDispatch permet de trier rapidement tes photos en les taguant ou en les supprimant.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --accent: #f97316;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff7ed;
+      line-height: 1.6;
+    }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header { padding: 24px 0; }
+    .nav { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
+    .nav-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: .75rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f97316, #7c3aed);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+      padding: 64px 0 80px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffedd5;
+      color: #9a3412;
+      font-size: .85rem;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin: 18px 0;
+      letter-spacing: -.03em;
+    }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button-primary {
+      background: linear-gradient(135deg, #f97316, #e11d48);
+      color: white;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, .25);
+    }
+    .button-secondary { background: white; border: 1px solid #fed7aa; color: #9a3412; }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-art svg {
+      width: min(100%, 380px);
+      height: auto;
+      filter: drop-shadow(0 24px 40px rgba(76, 29, 93, .18));
+    }
+    .features { background: white; padding: 64px 0; }
+    .features h2 { margin: 0 0 28px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { border: 1px solid #ffedd5; border-radius: 20px; padding: 24px; background: #fffaf5; }
+    .card h3 { margin: 0 0 8px; }
+    .card p { margin: 0; color: var(--muted); }
+    footer { padding: 32px 0; color: var(--muted); text-align: center; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 32px; }
+      .hero-art { order: -1; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="nav">
+      <span class="nav-mark" aria-hidden="true">PD</span>
+      <span>PhotoDispatch</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero container">
+      <div>
+        <span class="eyebrow">Tri photo rapide</span>
+        <h1>Trie tes photos en un instant.</h1>
+        <p>PhotoDispatch t’aide à trier rapidement tes photos en leur donnant des tags ou en les supprimant. Simple, rapide et sans complication.</p>
+        <div class="actions">
+          <a class="button button-primary" href="#fonctionnalites">Découvrir l’app</a>
+          <span class="button button-secondary">Bientôt disponible</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Icône PhotoDispatch">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF8A5B"/>
+              <stop offset="0.55" stop-color="#E76F8E"/>
+              <stop offset="1" stop-color="#6D28D9"/>
+            </linearGradient>
+            <linearGradient id="arrowRight" gradientUnits="userSpaceOnUse" x1="300" y1="235" x2="430" y2="360">
+              <stop offset="0" stop-color="#FB923C"/>
+              <stop offset="0.55" stop-color="#F472B6"/>
+              <stop offset="1" stop-color="#A78BFA"/>
+            </linearGradient>
+            <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#4C1D95" flood-opacity="0.25"/>
+            </filter>
+          </defs>
+          <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+          <g transform="translate(256 125) scale(1.25) translate(-256 -125)">
+            <g transform="translate(200 135) rotate(-20)" filter="url(#shadow)">
+              <rect x="-50" y="-65" width="100" height="130" rx="9" fill="#FFFFFF"/>
+              <rect x="-40" y="-52" width="80" height="76" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="20" cy="-32" r="8" fill="#F4C7A1"/>
+              <path d="M-35 16 L-10 -18 L8 2 L20 -10 L35 16 Z" fill="#9CA3AF"/>
+            </g>
+            <g transform="translate(235 130) rotate(-10)" filter="url(#shadow)">
+              <rect x="-50" y="-65" width="100" height="130" rx="9" fill="#FFFFFF"/>
+              <rect x="-40" y="-52" width="80" height="76" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="20" cy="-32" r="8" fill="#F4C7A1"/>
+              <path d="M-35 16 L-10 -18 L8 2 L20 -10 L35 16 Z" fill="#9CA3AF"/>
+            </g>
+            <g transform="translate(280 130) rotate(8) scale(1.05)" filter="url(#shadow)">
+              <rect x="-50" y="-65" width="100" height="130" rx="9" fill="#FFFFFF"/>
+              <rect x="-40" y="-52" width="80" height="76" rx="4" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="2"/>
+              <circle cx="20" cy="-32" r="8" fill="#F4C7A1"/>
+              <path d="M-35 16 L-10 -18 L8 2 L20 -10 L35 16 Z" fill="#9CA3AF"/>
+            </g>
+          </g>
+          <g filter="url(#shadow)">
+            <path d="M205 260 C205 275 160 285 120 325" fill="none" stroke="#F6D7B0" stroke-width="12" stroke-linecap="round"/>
+            <path d="M96 349 L109 307 L138 336 Z" fill="#F6D7B0"/>
+            <path d="M256 260 V320" fill="none" stroke="#FB923C" stroke-width="14" stroke-linecap="round"/>
+            <path d="M256 360 L232 320 L280 320 Z" fill="#FB923C"/>
+            <path d="M307 260 C307 275 352 285 392 325" fill="none" stroke="url(#arrowRight)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M416 349 L374 336 L403 307 Z" fill="url(#arrowRight)"/>
+          </g>
+          <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M58 396 a6 6 0 0 1 6 -6 h24 l8 10 h34 a6 6 0 0 1 6 6 v34 a6 6 0 0 1 -6 6 H64 a6 6 0 0 1 -6 -6 Z"/>
+            <path d="M58 396 a6 6 0 0 1 6 -6 h24 l8 10 h34 a6 6 0 0 1 6 6 v34 a6 6 0 0 1 -6 6 H64 a6 6 0 0 1 -6 -6 Z" transform="translate(159 0)"/>
+            <path d="M372 382 h64 M388 382 v-8 a3 3 0 0 1 3 -3 h22 a3 3 0 0 1 3 3 v8"/>
+            <path d="M378 382 l5 54 a6 6 0 0 0 6 6 h26 a6 6 0 0 0 6 -6 l5 -54"/>
+            <path d="M392 400 v24 M412 400 v24" stroke-width="5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section id="fonctionnalites" class="features">
+      <div class="container">
+        <h2>Trois actions, zéro friction</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Tri rapide</h3>
+            <p>Passe d’une photo à l’autre sans perdre de temps.</p>
+          </article>
+          <article class="card">
+            <h3>Tags personnalisés</h3>
+            <p>Classe tes photos avec les tags qui ont du sens pour toi.</p>
+          </article>
+          <article class="card">
+            <h3>Suppression facile</h3>
+            <p>Élimine les photos inutiles d’un geste.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container">PhotoDispatch — Trie, tague, allège ta photothèque.</footer>
+</body>
+</html>
