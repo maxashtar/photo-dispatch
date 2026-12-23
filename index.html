@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhotoDispatch — Trie tes photos en un instant</title>
-  <meta name="description" content="PhotoDispatch permet de trier rapidement tes photos en les taguant ou en les supprimant.">
+  <title>PhotoDispatch — Sort your photos in no time</title>
+  <meta name="description" content="PhotoDispatch lets you quickly sort your photos by tagging or deleting them.">
   <style>
     :root {
       color-scheme: light;
@@ -22,7 +22,8 @@
     }
     .container { width: min(1100px, 92%); margin: 0 auto; }
     header { padding: 24px 0; }
-    .nav { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
     .nav-mark {
       width: 36px;
       height: 36px;
@@ -34,6 +35,31 @@
       font-weight: 800;
       background: linear-gradient(135deg, #f97316, #7c3aed);
     }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .flag-btn {
+      background: none;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      padding: 4px 6px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: border-color .2s;
+    }
+    .flag-btn:hover { border-color: #fed7aa; }
+    .flag-btn.active { border-color: var(--accent); }
+    .howto-btn {
+      background: white;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .85rem;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .howto-btn:hover { background: #ffedd5; }
     .hero {
       display: grid;
       grid-template-columns: 1.1fr .9fr;
@@ -85,34 +111,95 @@
     .card { border: 1px solid #ffedd5; border-radius: 20px; padding: 24px; background: #fffaf5; }
     .card h3 { margin: 0 0 8px; }
     .card p { margin: 0; color: var(--muted); }
+    .screenshot { text-align: center; padding: 48px 0; }
+    .screenshot img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(76, 29, 93, .15);
+      border: 1px solid #ffedd5;
+    }
     footer { padding: 32px 0; color: var(--muted); text-align: center; }
+    /* HowTo modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: white;
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3);
+    }
+    .modal h2 { margin: 0 0 16px; }
+    .modal pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: .95rem;
+      color: var(--muted);
+      background: #fffaf5;
+      border: 1px solid #ffedd5;
+      border-radius: 12px;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .modal-close {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #f97316, #e11d48);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     @media (max-width: 800px) {
       .hero { grid-template-columns: 1fr; padding-top: 32px; }
       .hero-art { order: -1; }
       .grid { grid-template-columns: 1fr; }
+      .nav { flex-wrap: wrap; gap: 12px; }
     }
   </style>
 </head>
 <body>
   <header class="container">
     <div class="nav">
-      <span class="nav-mark" aria-hidden="true">PD</span>
-      <span>PhotoDispatch</span>
+      <div class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">PD</span>
+        <span>PhotoDispatch</span>
+      </div>
+      <div class="nav-right">
+        <button class="flag-btn" id="flag-en" onclick="setLang('en')" title="English">🇬🇧</button>
+        <button class="flag-btn" id="flag-fr" onclick="setLang('fr')" title="Français">🇫🇷</button>
+        <button class="howto-btn" onclick="openHowTo()" data-i18n="howto">HowTo</button>
+      </div>
     </div>
   </header>
   <main>
     <section class="hero container">
       <div>
-        <span class="eyebrow">Tri photo rapide</span>
-        <h1>Trie tes photos en un instant.</h1>
-        <p>PhotoDispatch t’aide à trier rapidement tes photos en leur donnant des tags ou en les supprimant. Simple, rapide et sans complication.</p>
+        <span class="eyebrow" data-i18n="eyebrow">Quick photo sorting</span>
+        <h1 data-i18n="hero_title">Sort your photos in no time.</h1>
+        <p data-i18n="hero_desc">PhotoDispatch helps you sort your photos quickly by tagging them or deleting them. Simple, fast and straightforward.</p>
         <div class="actions">
-          <a class="button button-primary" href="#fonctionnalites">Découvrir l’app</a>
-          <span class="button button-secondary">Bientôt disponible</span>
+          <a class="button button-primary" href="https://github.com/maxashtar/photo-dispatch/raw/main/PhotoDispatch-v1.0-x86_64.AppImage" target="_blank" download>
+            <span data-i18n="linux">Linux</span> &nbsp;·&nbsp; <span data-i18n="appimage">AppImage</span>
+          </a>
         </div>
       </div>
       <div class="hero-art">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Icône PhotoDispatch">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PhotoDispatch icon">
           <defs>
             <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#FF8A5B"/>
@@ -169,24 +256,235 @@
     </section>
     <section id="fonctionnalites" class="features">
       <div class="container">
-        <h2>Trois actions, zéro friction</h2>
+        <h2 data-i18n="features_title">Three actions, zero friction</h2>
         <div class="grid">
           <article class="card">
-            <h3>Tri rapide</h3>
-            <p>Passe d’une photo à l’autre sans perdre de temps.</p>
+            <h3 data-i18n="card1_title">Compare &amp; quick sort</h3>
+            <p data-i18n="card1_desc">Move from one photo to the next and compare with a reference photo.</p>
           </article>
           <article class="card">
-            <h3>Tags personnalisés</h3>
-            <p>Classe tes photos avec les tags qui ont du sens pour toi.</p>
+            <h3 data-i18n="card2_title">Custom tags</h3>
+            <p data-i18n="card2_desc">Organize your photos with tags that make sense to you.</p>
           </article>
           <article class="card">
-            <h3>Suppression facile</h3>
-            <p>Élimine les photos inutiles d’un geste.</p>
+            <h3 data-i18n="card3_title">Easy deletion</h3>
+            <p data-i18n="card3_desc">Get rid of unwanted photos in one click.</p>
           </article>
+        </div>
+        <div class="screenshot">
+          <img src="example_2.png" alt="PhotoDispatch screenshot" data-i18n-alt="screenshot_alt">
         </div>
       </div>
     </section>
   </main>
-  <footer class="container">PhotoDispatch — Trie, tague, allège ta photothèque.</footer>
+  <footer class="container"><span data-i18n="footer">PhotoDispatch — Sort, tag, lighten your photo library.</span></footer>
+
+  <!-- HowTo modal -->
+  <div class="modal-overlay" id="howto-modal" onclick="closeHowTo(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h2 data-i18n="howto_title">PhotoDispatch — HowTo</h2>
+      <pre id="howto-content"></pre>
+      <button class="modal-close" onclick="closeHowTo()" data-i18n="howto_close">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const TRANSLATIONS = {
+      en: {
+        eyebrow: "Quick photo sorting",
+        hero_title: "Sort your photos in no time.",
+        hero_desc: "PhotoDispatch helps you sort your photos quickly by tagging them or deleting them. Simple, fast and straightforward.",
+        linux: "Linux",
+        appimage: "AppImage",
+        howto: "HowTo",
+        features_title: "Three actions, zero friction",
+        card1_title: "Compare & quick sort",
+        card1_desc: "Move from one photo to the next and compare with a reference photo.",
+        card2_title: "Custom tags",
+        card2_desc: "Organize your photos with tags that make sense to you.",
+        card3_title: "Easy deletion",
+        card3_desc: "Get rid of unwanted photos in one click.",
+        screenshot_alt: "PhotoDispatch screenshot",
+        footer: "PhotoDispatch — Sort, tag, lighten your photo library.",
+        howto_title: "PhotoDispatch — HowTo",
+        howto_close: "Close",
+      },
+      fr: {
+        eyebrow: "Tri photo rapide",
+        hero_title: "Trie tes photos en un instant.",
+        hero_desc: "PhotoDispatch t'aide à trier rapidement tes photos en leur donnant des tags ou en les supprimant. Simple, rapide et sans complication.",
+        linux: "Linux",
+        appimage: "AppImage",
+        howto: "HowTo",
+        features_title: "Trois actions, zéro friction",
+        card1_title: "Compare et tri rapide",
+        card1_desc: "Passe d'une photo à l'autre et compare avec une photo de référence.",
+        card2_title: "Tags personnalisés",
+        card2_desc: "Classe tes photos avec les tags qui ont du sens pour toi.",
+        card3_title: "Suppression facile",
+        card3_desc: "Élimine les photos inutiles d'un geste.",
+        screenshot_alt: "Capture d'écran PhotoDispatch",
+        footer: "PhotoDispatch — Trie, tague, allège ta photothèque.",
+        howto_title: "PhotoDispatch — Mode d'emploi",
+        howto_close: "Fermer",
+      }
+    };
+
+    const HOWTO_TEXT = {
+      en: `=== PHOTODISPATCH - HOWTO ===
+
+1. OPENING A FOLDER
+   Click "Open folder" to load your photos.
+   Navigate into subfolders by double-clicking.
+   Confirm with OK once the folder is chosen.
+
+2. NAVIGATION
+   Use "Previous" / "Next" to browse through photos.
+   Or click directly on a thumbnail.
+
+3. REFERENCE
+   "Reference mode" (enabled by default) displays two columns:
+   - On the left: the reference photo (your model)
+   - On the right: the current photo being sorted
+   Click "Reference" to set the current photo as reference.
+   The "Reference mode" button shows/hides this column.
+
+4. SORTING PHOTOS
+   For each photo, choose an action:
+   - "Keep": marks the photo to keep with the selected tag
+   - "Delete": marks the photo to delete
+   A confirmation toast appears and the app moves to the next photo.
+
+5. TAGS
+   Create tags to organize your photos ("+ New tag").
+   Select a tag in the right panel before clicking "Keep".
+   Tags are saved automatically and persist between sessions.
+
+6. PROGRESS
+   The right panel displays statistics:
+   - To keep: number of photos marked to keep
+   - To delete: number of photos marked to delete
+   - To process: photos not yet sorted
+   - Progress: percentage of sorted photos
+
+7. FINALIZATION
+   Click "Finish" when your sorting is complete.
+   Choose the target folder: photos will be moved into
+   subfolders according to their tags.
+   "To delete" photos go into the "to_delete" folder.
+   A summary CSV file is generated.
+
+8. FULLSCREEN
+   Double-click an image or click the magnifier icon
+   to display it in fullscreen.
+   In fullscreen: wheel to zoom, drag to move,
+   arrow keys to navigate, Escape to exit.
+
+9. LANGUAGE
+   Click the flags at the top right to change language
+   (French / English).
+
+10. RESET
+    The "Reset" button clears all tags applied to photos
+    in the current session.
+
+11. EXIT
+    The "Exit" button closes the application (with confirmation).`,
+      fr: `=== PHOTODISPATCH - MODE D'EMPLOI ===
+
+1. OUVERTURE D'UN DOSSIER
+   Cliquez sur "Ouvrir un dossier" pour charger vos photos.
+   Naviguez dans les sous-dossiers en double-cliquant.
+   Validez avec OK une fois le dossier choisi.
+
+2. NAVIGATION
+   Utilisez "Précédent" / "Suivant" pour parcourir les photos.
+   Ou cliquez directement sur une vignette.
+
+3. RÉFÉRENCE
+   Le mode "Référence" (activé par défaut) affiche deux colonnes :
+   - À gauche : la photo de référence (votre modèle)
+   - À droite : la photo courante en cours de tri
+   Cliquez sur "Référence" pour définir la photo courante comme référence.
+   Le bouton "Mode Référence" permet d'afficher/masquer cette colonne.
+
+4. TRI DES PHOTOS
+   Pour chaque photo, choisissez une action :
+   - "Garder" : marque la photo à garder avec le tag sélectionné
+   - "Supprimer" : marque la photo à supprimer
+   Un toast de confirmation apparaît et l'app passe à la photo suivante.
+
+5. TAGS
+   Créez des tags pour organiser vos photos ("+ Nouveau tag").
+   Sélectionnez un tag dans le panneau de droite avant de cliquer "Garder".
+   Les tags sont sauvegardés automatiquement et persistent entre les sessions.
+
+6. PROGRESSION
+   Le panneau de droite affiche les statistiques :
+   - À garder : nombre de photos marquées à garder
+   - À supprimer : nombre de photos marquées à supprimer
+   - À traiter : photos non encore triées
+   - Progression : pourcentage de photos triées
+
+7. FINALISATION
+   Cliquez sur "Finaliser" quand votre tri est terminé.
+   Choisissez le dossier cible : les photos seront déplacées dans
+   des sous-dossiers selon leurs tags.
+   Les photos "À supprimer" vont dans le dossier "to_delete".
+   Un fichier CSV récapitulatif est généré.
+
+8. PLEIN ÉCRAN
+   Double-cliquez sur une image ou cliquez sur la loupe
+   pour l'afficher en plein écran.
+   En plein écran : molette pour zoomer, glisser pour déplacer,
+   flèches pour naviguer, Échap pour sortir.
+
+9. LANGUE
+   Cliquez sur les drapeaux en haut à droite pour changer la langue
+   (français / anglais).
+
+10. RÉINITIALISER
+    Le bouton "Réinitialiser" efface tous les tags posés sur les photos
+    de la session en cours.
+
+11. QUITTER
+    Le bouton "Exit" ferme l'application (avec confirmation).`
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      const t = TRANSLATIONS[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const key = el.dataset.i18nAlt;
+        if (t[key]) el.alt = t[key];
+      });
+      document.getElementById('flag-en').classList.toggle('active', lang === 'en');
+      document.getElementById('flag-fr').classList.toggle('active', lang === 'fr');
+      // Mise à jour du contenu HowTo si la modale est ouverte
+      if (document.getElementById('howto-modal').classList.contains('open')) {
+        document.getElementById('howto-content').textContent = HOWTO_TEXT[lang];
+      }
+    }
+
+    function openHowTo() {
+      document.getElementById('howto-content').textContent = HOWTO_TEXT[currentLang];
+      document.getElementById('howto-modal').classList.add('open');
+    }
+
+    function closeHowTo(event) {
+      if (event && event.target !== document.getElementById('howto-modal')) return;
+      document.getElementById('howto-modal').classList.remove('open');
+    }
+
+    // Initialisation : anglais par défaut
+    setLang('en');
+  </script>
 </body>
 </html>
